@@ -1,48 +1,45 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <title>Your Giga Pet</title>
-    <meta name="description" content="A cool thing made with Glitch">
-    <link id="favicon" rel="icon" href="https://glitch.com/edit/favicon-app.ico" type="image/x-icon">
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <script src="script.js" defer></script>
-    <link rel="stylesheet" href="style.css">
-  </head>
-  <body>
-    <header>
-      <h1>
-        This is your Giga Pet
-      </h1>
-    </header>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chimp Giga Pet</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://code.jquery.com/jquery-2.2.1.min.js"></script>
+  <script src="script.js" defer></script>
+</head>
 
-    <main>
-      <section class="pet-image-container">
-         <!-- Replace pet image with your own pet image -->
-        <img class="pet-image" src="">
-      </section>
-      <section class="dashboard">
-        <div>Name: <strong><span class="name"></span></strong></div>
-        <div>Weight: <strong><span class="weight"></span> pounds</strong></div>
-        <div>Happiness: <strong><span class="happiness"></span> tail wags (per min)</strong></div>
-        <div class="button-container">
-          <button class="treat-button">
-            Treat
-          </button>
-          <button class="play-button">
-            Play
-          </button>
-          <button class="exercise-button">
-            Exercise
-          </button>
-        </div>
-      </section>
-    </main>
+<body>
+  <header>
+    <h1>My Giga Pet</h1>
+    <p>Take care of your chimp!</p>
+  </header>
 
-    <!-- Your web-app is https, so your scripts need to be too -->
-    <script src="https://code.jquery.com/jquery-2.2.1.min.js"
-            integrity="sha256-gvQgAFzTH6trSrAWoH1iPo9Xc96QxSZ3feW6kem+O00="
-            crossorigin="anonymous"></script>
-  </body>
+  <main>
+    <section class="pet-image-container">
+      <img class="pet-image" src="images/chimp.jpg" alt="My pet chimp">
+    </section>
+
+    <section class="dashboard">
+      <div>Name: <strong><span class="name"></span></strong></div>
+      <div>Weight: <strong><span class="weight"></span> pounds</strong></div>
+      <div>Happiness: <strong><span class="happiness"></span></strong></div>
+
+      <!-- Happiness progress bar -->
+      <div class="happiness-track">
+        <div class="happiness-bar"></div>
+      </div>
+
+      <!-- Pet notification area -->
+      <div class="pet-message">Hello! Take care of me!</div>
+
+      <div class="button-container">
+        <button class="treat-button">Feed Banana</button>
+        <button class="play-button">Play</button>
+        <button class="exercise-button">Exercise</button>
+        <button class="sleep-button">Sleep</button>
+      </div>
+    </section>
+  </main>
+</body>
 </html>

@@ -1,52 +1,82 @@
-$(function() { // Makes sure that your function is called once all the DOM elements of the page are ready to be used.
-    
-    // Called function to update the name, happiness, and weight of our pet in our HTML
-    checkAndUpdatePetInfoInHtml();
-  
-    // When each button is clicked, it will "call" function for that button (functions are below)
-    $('.treat-button').click(clickedTreatButton);
-    $('.play-button').click(clickedPlayButton);
-    $('.exercise-button').click(clickedExerciseButton);
-  
+$(function() {
+  checkAndUpdatePetInfoInHtml();
 
-  
-    
-  })
-  
-    // Add a variable "pet_info" equal to a object with the name (string), weight (number), and happiness (number) of your pet
-    var pet_info = {name:"My Pet Name", weight:"??", happiness:"??"};
-  
-    function clickedTreatButton() {
-      // Increase pet happiness
-      // Increase pet weight
-      checkAndUpdatePetInfoInHtml();
-    }
-    
-    function clickedPlayButton() {
-      // Increase pet happiness
-      // Decrease pet weight
-      checkAndUpdatePetInfoInHtml();
-    }
-    
-    function clickedExerciseButton() {
-      // Decrease pet happiness
-      // Decrease pet weight
-      checkAndUpdatePetInfoInHtml();
-    }
-  
-    function checkAndUpdatePetInfoInHtml() {
-      checkWeightAndHappinessBeforeUpdating();  
-      updatePetInfoInHtml();
-    }
-    
-    function checkWeightAndHappinessBeforeUpdating() {
-      // Add conditional so if weight is lower than zero.
-    }
-    
-    // Updates your HTML with the current values in your pet_info object
-    function updatePetInfoInHtml() {
-      $('.name').text(pet_info['name']);
-      $('.weight').text(pet_info['weight']);
-      $('.happiness').text(pet_info['happiness']);
-    }
-  
+  $('.treat-button').click(clickedTreatButton);
+  $('.play-button').click(clickedPlayButton);
+  $('.exercise-button').click(clickedExerciseButton);
+  $('.sleep-button').click(clickedSleepButton);
+
+  // before() inserts a new heading before the pet message.
+  // This identifies who is speaking to the player.
+  $('.pet-message').before('<strong>Chimp says:</strong>');
+});
+
+// Initial pet information
+var pet_info = {
+  name: "Chimp",
+  weight: 30,
+  happiness: 50
+};
+
+// Feed the chimp
+function clickedTreatButton() {
+  pet_info.happiness += 5;
+  pet_info.weight += 2;
+  $('.pet-message').text("Yummy! More bananas please!");
+  checkAndUpdatePetInfoInHtml();
+}
+
+// Play with the chimp
+function clickedPlayButton() {
+  pet_info.happiness += 10;
+  pet_info.weight -= 1;
+  $('.pet-message').text("That was fun!");
+  checkAndUpdatePetInfoInHtml();
+}
+
+// Exercise the chimp
+function clickedExerciseButton() {
+  pet_info.happiness -= 5;
+  pet_info.weight -= 2;
+  $('.pet-message').text("I'm tired now!");
+  checkAndUpdatePetInfoInHtml();
+}
+
+// Let the chimp rest
+function clickedSleepButton() {
+  pet_info.happiness += 15;
+  $('.pet-message').text("Goodnight! Zzz...");
+  checkAndUpdatePetInfoInHtml();
+}
+
+// Validate and update pet information
+function checkAndUpdatePetInfoInHtml() {
+  checkWeightAndHappinessBeforeUpdating();
+  updatePetInfoInHtml();
+}
+
+// Keep values within valid limits
+function checkWeightAndHappinessBeforeUpdating() {
+  if (pet_info.weight < 0) {
+    pet_info.weight = 0;
+  }
+
+  if (pet_info.happiness < 0) {
+    pet_info.happiness = 0;
+  }
+
+  if (pet_info.happiness > 100) {
+    pet_info.happiness = 100;
+  }
+}
+
+// Display current pet information
+function updatePetInfoInHtml() {
+  $('.name').text(pet_info.name);
+  $('.weight').text(pet_info.weight);
+  $('.happiness').text(pet_info.happiness);
+
+  // width() changes the width of the happiness bar.
+  // The percentage represents the chimp's current happiness.
+  $('.happiness-bar').width(pet_info.happiness + '%');
+}
