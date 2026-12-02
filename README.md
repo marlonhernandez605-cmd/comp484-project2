@@ -16,4 +16,4 @@ JavaScript, and jQuery.
 - .width()
 
 ## Live Website
-GitHub Pages link coming soon.
+[Play My Giga Pet](https://marlonhernandez605-cmd.github.io/comp484-project2/)
